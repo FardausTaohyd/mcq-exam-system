@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String?
+  exams     Exam[]
+  createdAt DateTime @default(now())
+}
+
+model Question {
+  id                Int      @id @default(autoincrement())
+  text              String
+  options           String[] // Array of strings for options
+  correctOptionIndex Int
+  createdAt         DateTime @default(now())
+}
+
+model Exam {
+  id        Int      @id @default(autoincrement())
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id])
+  score     Int
+  total     Int
+  createdAt DateTime @default(now())
+}
